@@ -1,0 +1,34 @@
+{
+    "name": "Harsh Sharma Portfolio",
+    "short_name": "Portfolio",
+    "description": "Explore Harsh Sharma's expertise in Quality Assurance Testing and Automation.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8f9fa",
+    "theme_color": "#007bff",
+    "orientation": "portrait",
+    "icons": [
+      {
+        "src": "/assets/img/favicon-32x32.png",
+        "sizes": "32x32",
+        "type": "image/png"
+      },
+      {
+        "src": "/assets/img/favicon-16x16.png",
+        "sizes": "16x16",
+        "type": "image/png"
+      },
+      {
+        "src": "/assets/img/apple-icon-180x180.png",
+        "sizes": "180x180",
+        "type": "image/png"
+      },
+      {
+        "src": "/assets/img/icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "lang": "en-US"
+  }
+  

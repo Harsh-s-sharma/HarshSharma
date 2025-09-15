@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Viewer</title>
+  <meta name="description" content="Test and preview your website across multiple devices with responsive design.">
+  <meta name="author" content="Harsh Sharma">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --primary-color: #6200ea;
+      --secondary-color: #03dac6;
+      --background-light: #ffffff;
+      --background-dark: #121212;
+      --text-light: #000000;
+      --text-dark: #ffffff;
+      --error-color: #e53935;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--text-light);
+      background-color: var(--background-light);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    body.dark-mode {
+      color: var(--text-dark);
+      background-color: var(--background-dark);
+    }
+
+    header {
+      padding: 20px;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      background-color: var(--primary-color);
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      outline: none;
+    }
+
+    input {
+      flex-grow: 1;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      cursor: pointer;
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #028c72;
+    }
+
+    .devices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .device {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    iframe {
+      border: none;
+      flex-grow: 1;
+    }
+
+    .device-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: bold;
+    }
+
+    .device-footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #f4f4f4;
+    }
+
+    .device-selection {
+      padding: 20px;
+      background-color: var(--background-light);
+    }
+
+    footer {
+      padding: 20px;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+    }
+
+    .error-message {
+      color: var(--error-color);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCLG4MLPFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CCLG4MLPFX');
+</script>
+</head>
+<body>
+  <header>
+    <h1>Responsive Viewer</h1>
+    <p>Test and manage multiple devices for responsive design.</p>
+  </header>
+
+  <div class="controls">
+    <input id="urlInput" type="text" placeholder="Enter Website URL" aria-label="Website URL">
+    <button onclick="loadDevices()">Load Devices</button>
+    <button onclick="resetView()">Reset</button>
+  </div>
+
+  <div class="device-selection">
+    <h3>Select Devices:</h3>
+    <div id="deviceList"></div>
+
+    <h3>Add a New Device:</h3>
+    <label>Device Name: <input id="newDeviceName" type="text" placeholder="Device Name"></label>
+    <label>Width (px): <input id="newDeviceWidth" type="number" placeholder="Width"></label>
+    <label>Height (px): <input id="newDeviceHeight" type="number" placeholder="Height"></label>
+    <button onclick="addDevice()">Add Device</button>
+  </div>
+
+  <div class="devices" id="devicesContainer"></div>
+
+  <footer>
+    <p>&copy; 2024 Responsive Viewer. All rights reserved.</p>
+  </footer>
+
+  <script>
+ const allDevices = [
+  { name: 'iPhone SE', width: 375, height: 667 },
+  { name: 'Galaxy S21', width: 360, height: 800 },
+  { name: 'iPad', width: 768, height: 1024 },
+  { name: 'MacBook Air', width: 1440, height: 900 },
+  { name: 'Pixel 5', width: 393, height: 851 },
+  { name: 'Surface Pro 7', width: 912, height: 1368 },
+  { name: 'iPhone 14 Pro Max', width: 430, height: 932 },
+  { name: 'Galaxy Note 20 Ultra', width: 412, height: 915 },
+  { name: 'Desktop 1080p', width: 1920, height: 1080 },
+  { name: '4K Monitor', width: 3840, height: 2160 }
+];
+
+
+    function populateDeviceList() {
+      const deviceList = document.getElementById("deviceList");
+      deviceList.innerHTML = "";
+      allDevices.forEach((device, index) => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type='checkbox' value='${index}'> ${device.name} (${device.width}x${device.height})`;
+        deviceList.appendChild(label);
+      });
+    }
+
+    function loadDevices() {
+      const url = document.getElementById("urlInput").value;
+      if (!url) {
+        showError("Please enter a valid URL.");
+        return;
+      }
+
+      const selectedDevices = Array.from(document.querySelectorAll("#deviceList input:checked"))
+        .map(input => allDevices[input.value]);
+
+      if (selectedDevices.length === 0) {
+        showError("Please select at least one device.");
+        return;
+      }
+
+      const container = document.getElementById("devicesContainer");
+      container.innerHTML = "";
+      selectedDevices.forEach(device => {
+        const deviceDiv = createDevice(device.name, device.width, device.height, url);
+        container.appendChild(deviceDiv);
+      });
+    }
+
+    function createDevice(name, width, height, url) {
+      const deviceDiv = document.createElement("div");
+      deviceDiv.className = "device";
+      deviceDiv.style.width = `${width}px`;
+      deviceDiv.style.height = `${height}px`;
+
+      const header = document.createElement("div");
+      header.className = "device-header";
+      header.textContent = `${name} (${width}x${height})`;
+
+      const iframe = document.createElement("iframe");
+      iframe.src = url;
+      iframe.style.flexGrow = 1;
+
+      deviceDiv.appendChild(header);
+      deviceDiv.appendChild(iframe);
+
+      return deviceDiv;
+    }
+
+    function addDevice() {
+      const name = document.getElementById("newDeviceName").value;
+      const width = parseInt(document.getElementById("newDeviceWidth").value);
+      const height = parseInt(document.getElementById("newDeviceHeight").value);
+
+      if (!name || !width || !height) {
+        showError("All fields are required to add a device.");
+        return;
+      }
+
+      allDevices.push({ name, width, height });
+      populateDeviceList();
+    }
+
+    function resetView() {
+      document.getElementById("devicesContainer").innerHTML = "";
+      document.getElementById("urlInput").value = "";
+      document.querySelectorAll("#deviceList input:checked").forEach(checkbox => (checkbox.checked = false));
+    }
+
+    function showError(message) {
+      alert(message);
+    }
+
+    window.onload = populateDeviceList;
+  </script>
+</body>
+</html>

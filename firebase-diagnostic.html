@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Diagnostic Tool</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .test-result { margin: 10px 0; padding: 10px; border-left: 4px solid #007bff; background-color: #f8f9fa; }
+        .collapsible { cursor: pointer; }
+        .collapsible:after { content: '\002B'; float: right; }
+        .active:after { content: "\2212"; }
+        .content { max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; }
+    </style>
+</head>
+<body>
+    <h1><i class="fas fa-stethoscope"></i> Firebase Diagnostic Tool</h1>
+    <p>This tool will help diagnose Firebase connection issues for your blog system.</p>
+    
+    <div id="diagnostic-results"></div>
+    
+    <h2>Quick Tests</h2>
+    <button onclick="runFullDiagnostic()" class="btn" style="background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+        <i class="fas fa-play"></i> Run Full Diagnostic
+    </button>
+    <button onclick="location.reload()" class="btn" style="background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+        <i class="fas fa-redo"></i> Refresh
+    </button>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCGC3WMjvyx7p7wRLjGYa8o1t6E_uMZbZk",
+            authDomain: "harshsharmaqa-website.firebaseapp.com",
+            projectId: "harshsharmaqa-website",
+            storageBucket: "harshsharmaqa-website.appspot.com",
+            messagingSenderId: "1028447250445",
+            appId: "1:1028447250445:web:cb3f8f3d9c3b4f9e7c6f6f"
+        };
+
+        let db;
+        let app;
+
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = message;
+            document.getElementById('diagnostic-results').appendChild(div);
+        }
+
+        async function testFirebaseConnection() {
+            try {
+                addResult('<strong>Testing Firebase Connection...</strong>', 'info');
+                
+                // Test 1: Check if running on localhost
+                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                if (isLocalhost) {
+                    addResult('<i class="fas fa-laptop"></i> Running on localhost - checking for CORS issues', 'info');
+                }
+
+                // Test 2: Initialize Firebase
+                try {
+                    app = firebase.initializeApp(firebaseConfig);
+                    addResult('<i class="fas fa-check"></i> Firebase app initialized successfully', 'success');
+                } catch (error) {
+                    if (error.code === 'app/duplicate-app') {
+                        app = firebase.app();
+                        addResult('<i class="fas fa-info"></i> Firebase app already initialized', 'info');
+                    } else {
+                        throw error;
+                    }
+                }
+
+                // Test 3: Get Firestore instance
+                db = firebase.firestore();
+                addResult('<i class="fas fa-check"></i> Firestore instance created', 'success');
+
+                // Test 4: Test connectivity with enhanced error handling
+                addResult('<strong>Testing Firestore connectivity...</strong>', 'info');
+                
+                try {
+                    const startTime = Date.now();
+                    const testQuery = await db.collection('blogs').limit(1).get();
+                    const endTime = Date.now();
+                    
+                    addResult(`<i class="fas fa-check"></i> Firestore query successful (${endTime - startTime}ms)`, 'success');
+                    addResult(`<i class="fas fa-info"></i> Found ${testQuery.size} documents in 'blogs' collection`, 'info');
+                } catch (error) {
+                    if (error.code === 'unavailable') {
+                        addResult('<i class="fas fa-wifi"></i> Connection unavailable - common with localhost development', 'warning');
+                        addResult('<i class="fas fa-info"></i> This is likely a CORS or network configuration issue', 'info');
+                    } else if (error.code === 'permission-denied') {
+                        addResult('<i class="fas fa-lock"></i> Permission denied - check Firestore rules', 'error');
+                    }
+                    throw error;
+                }
+
+                return true;
+            } catch (error) {
+                addResult(`<i class="fas fa-times"></i> Firebase Error: ${error.code || error.message}`, 'error');
+                
+                // Enhanced error guidance
+                if (error.code === 'unavailable') {
+                    addResult(`
+                        <div class="test-result">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Local Development Issues Detected</h4>
+                            <p><strong>Common solutions for localhost:</strong></p>
+                            <ul>
+                                <li>Use Firebase Emulator Suite for local development</li>
+                                <li>Enable CORS in your local server configuration</li>
+                                <li>Check if firewall/antivirus is blocking connections</li>
+                                <li>Try using a different network or VPN</li>
+                                <li>Use Firebase hosting instead of localhost for testing</li>
+                            </ul>
+                        </div>
+                    `, 'warning');
+                }
+                return false;
+            }
+        }
+
+        function checkNetworkConnectivity() {
+            return new Promise((resolve) => {
+                addResult('<strong>Checking network connectivity...</strong>', 'info');
+                
+                fetch('https://www.googleapis.com/oauth2/v1/certs', {
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                })
+                .then(() => {
+                    addResult('<i class="fas fa-wifi"></i> Network connectivity confirmed', 'success');
+                    resolve(true);
+                })
+                .catch(() => {
+                    addResult('<i class="fas fa-wifi"></i> Network issues detected', 'error');
+                    resolve(false);
+                });
+            });
+        }
+
+        function validateFirebaseConfig() {
+            addResult('<strong>Validating Firebase configuration...</strong>', 'info');
+            
+            const required = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+            let valid = true;
+            
+            required.forEach(key => {
+                if (!firebaseConfig[key] || firebaseConfig[key].trim() === '') {
+                    addResult(`<i class="fas fa-times"></i> Missing required config: ${key}`, 'error');
+                    valid = false;
+                } else {
+                    addResult(`<i class="fas fa-check"></i> ${key}: ${key === 'apiKey' ? firebaseConfig[key].substring(0, 8) + '...' : firebaseConfig[key]}`, 'success');
+                }
+            });
+            
+            return valid;
+        }
+
+        async function runFullDiagnostic() {
+            document.getElementById('diagnostic-results').innerHTML = '';
+            
+            addResult('<h2><i class="fas fa-cog"></i> Starting Diagnostic...</h2>', 'info');
+            
+            const networkOk = await checkNetworkConnectivity();
+            const configValid = validateFirebaseConfig();
+            
+            if (networkOk && configValid) {
+                await testFirebaseConnection();
+            }
+            
+            addResult('<h2><i class="fas fa-clipboard-check"></i> Diagnostic Complete</h2>', 'info');
+            
+            // Add troubleshooting links
+            addResult(`
+                <div class="test-result">
+                    <h3><i class="fas fa-lightbulb"></i> Next Steps</h3>
+                    <ul>
+                        <li>Check Firebase Console: <a href="https://console.firebase.google.com/project/harshsharmaqa-website/firestore" target="_blank">Firestore Database</a></li>
+                        <li>Verify Firestore Rules: <a href="https://console.firebase.google.com/project/harshsharmaqa-website/firestore/rules" target="_blank">Security Rules</a></li>
+                        <li>Test with Firebase CLI: <code>firebase firestore:get /blogs</code></li>
+                        <li>Check browser console for detailed error logs</li>
+                    </ul>
+                </div>
+            `, 'info');
+        }
+
+        // Auto-run diagnostic on page load
+        document.addEventListener('DOMContentLoaded', runFullDiagnostic);
+    </script>
+</body>
+</html>

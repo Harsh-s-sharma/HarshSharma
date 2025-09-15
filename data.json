@@ -1,0 +1,106 @@
+{
+  "header": {
+    "name": "Harsh Sharma",
+    "title": "Experienced Quality Assurance Tester",
+    "location": "Nadiad, Gujarat, India",
+    "contact": {
+      "phone": "+918347223122",
+      "email": "harsh.sharma.sunil@gmail.com",
+      "linkedin": "https://linkedin.com/in/harshsharmaqa"
+    },
+    "resume": "/assets/img/Harsh-Sharma-Portfolio-Quality-Assurance-Tester.webp"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "Experienced Manual Tester with over +4 years of experience in ensuring website quality and functionality. Looking for a challenging role at cmsMinds to utilize my testing expertise and contribute to high-quality website solutions. Skilled in developing test plans, executing test cases, and collaborating with cross-functional teams to identify and resolve defects."
+  },
+  "experience": [
+    {
+      "title": "Manual Tester - cmsMinds",
+      "location": "Ahmadabad, Gujarat, India",
+      "duration": "08/2020 - Present",
+      "description": "As a manual tester at cmsMinds, my responsibility is to ensure the quality and performance of our clients' websites. I test all components of their products, identify and report issues, and collaborate with cross-functional teams to deliver high-quality websites to our clients."
+    },
+    {
+      "title": "Manual Tester - GSC Technologies Limited",
+      "location": "Ahmedabad Area, India",
+      "duration": "12/2019 - 07/2020",
+      "description": "I'm a manual tester at GSC Technologies, ensuring quality and performance of our Client's websites. Testing all components, reporting issues, and collaborating to deliver high-quality websites."
+    },
+    {
+      "title": "Manual Tester - Prot system",
+      "location": "Ahmedabad Area, India",
+      "duration": "11/2018 - 04/2019",
+      "description": "During my 6-month internship at ProT System Ltd., a company that creates products, I worked as a manual tester. My responsibilities included testing different parts of the website, such as medical forms and e-commerce features."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Boat Rental Plugin for WordPress",
+      "company": "cmsMinds",
+      "duration": "February 2021 - September 2023",
+      "description": "Tested the plugin to make sure it works well with WooCommerce, making it easy for people to book boats."
+    },
+    {
+      "title": "Curry Wolf Website",
+      "company": "cmsMinds",
+      "description": "Tested the website to make sure it's easy to use and looks good on all devices."
+    }
+  ],
+  "skills": [
+    "Agile Testing",
+    "Basic SEO",
+    "Functional Testing",
+    "JIRA",
+    "Manual Testing",
+    "Postman API Basic",
+    "Quality Assurance",
+    "Regression Testing",
+    "Responsive testing",
+    "Selenium Basic",
+    "Software Quality Assurance",
+    "Software Testing",
+    "Page Speed Testing",
+    "Test Automation Basic",
+    "Test Cases",
+    "Testing",
+    "Test Management",
+    "Unit Testing",
+    "User Acceptance Testing"
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications in Computer Software Engineering",
+      "university": "CHAROTAR UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+      "location": "Anand",
+      "gpa": "7.82",
+      "duration": "01/2017 - 01/2019"
+    },
+    {
+      "degree": "BCA in Information Technology",
+      "university": "Sardar Patel University",
+      "gpa": "6.08",
+      "duration": "05/2014 - 05/2017"
+    },
+    {
+      "degree": "HSC",
+      "university": "New English School",
+      "percentile": "72.84",
+      "duration": "11/2011 - 11/2012"
+    }
+  ],
+  "courses": [
+    {
+      "title": "Software Testing Fundamentals",
+      "provider": "MyGreatLearning",
+      "date": "May 2021",
+      "url": "https://www.mygreatlearning.com/certificate/VTWDFHLB"
+    },
+    {
+      "title": "Intro to Graphic Design with Photoshop",
+      "provider": "MyGreatLearning",
+      "date": "September 2020",
+      "url": "https://www.mygreatlearning.com/certificate/DGZAHATP"
+    }
+  ]
+}

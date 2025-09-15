@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Status Checker</title>
+  \<meta name="google-site-verification" content="7xw3dJ0lFL2wLOn8ZjAqpby--BHNM3RoivoMW0g9_ro" />
+  <link rel="icon" href="favicon.ico" /> <!-- Fix for favicon -->
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 600px;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    p {
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+    
+    /* Input and Button */
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    button:hover {
+      background-color: #45a049;
+    }
+
+    /* Results Section */
+    .results {
+      margin-top: 30px;
+      font-size: 1rem;
+    }
+
+    .result {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      font-weight: 600;
+      text-align: left;
+    }
+    
+    .working {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    
+    .broken {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    
+    .skipped {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    /* Loader Styles */
+    .loader {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #3498db;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Link Status Checker</h1>
+    <p>Enter a URL to check its status. We'll tell you if it’s working, broken, or external.</p>
+    <input type="text" id="urlInput" placeholder="Enter URL here" />
+    <button onclick="checkLinks()">Check Links</button>
+
+    <!-- Loader Section -->
+    <div id="loader" class="loader" style="display:none;"></div>
+
+    <!-- Results Section -->
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const loader = document.getElementById('loader');
+      const resultsDiv = document.getElementById('results');
+      const urlInput = document.getElementById('urlInput');
+      
+      // Function to check the links
+      function checkLinks() {
+        const url = urlInput.value;
+        resultsDiv.innerHTML = ''; // Clear previous results
+        loader.style.display = 'block'; // Show loader
+
+        if (!url) {
+          alert("Please enter a valid URL.");
+          loader.style.display = 'none'; // Hide loader
+          return;
+        }
+
+        // Extract the domain from the URL
+        const domain = window.location.hostname; // Get current domain
+        const linkDomain = new URL(url).hostname;
+
+        // Skip external links
+        if (linkDomain !== domain) {
+          const resultDiv = document.createElement('div');
+          resultDiv.classList.add('result', 'skipped');
+          resultDiv.textContent = `${url} - External link (skipped)`;
+          resultsDiv.appendChild(resultDiv);
+          loader.style.display = 'none'; // Hide loader
+          return;
+        }
+
+        // If it's an internal link, check the status
+        fetch(url, { method: 'HEAD' })
+          .then(response => {
+            const resultDiv = document.createElement('div');
+            resultDiv.classList.add('result');
+            resultDiv.classList.add(response.ok ? 'working' : 'broken');
+            resultDiv.textContent = `${url} - Status: ${response.status} ${response.statusText}`;
+            resultsDiv.appendChild(resultDiv);
+          })
+          .catch(error => {
+            const resultDiv = document.createElement('div');
+            resultDiv.classList.add('result', 'broken');
+            resultDiv.textContent = `${url} - Error: ${error.message}`;
+            resultsDiv.appendChild(resultDiv);
+          })
+          .finally(() => {
+            loader.style.display = 'none'; // Hide loader when done
+          });
+      }
+
+      window.checkLinks = checkLinks;
+    });
+  </script>
+</body>
+</html>

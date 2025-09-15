@@ -1,0 +1,1176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <!-- Google AdSense -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title id="pageTitle">Blog Post | Harsh Sharma</title>
+<meta name="google-site-verification" content="7xw3dJ0lFL2wLOn8ZjAqpby--BHNM3RoivoMW0g9_ro" />
+    <!-- Enhanced SEO Meta Tags -->
+    <meta name="description" content="" id="metaDescription">
+    <meta name="keywords" content="" id="metaKeywords"> 
+    <meta name="author" content="Harsh Sharma">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="" id="ogTitle">
+    <meta property="og:description" content="" id="ogDescription">
+    <meta property="og:image" content="" id="ogImage">
+    <meta property="og:url" content="" id="ogUrl">
+    <meta property="og:site_name" content="Harsh Sharma Blog">
+    <meta property="article:published_time" content="" id="articlePublishedTime">
+    <meta property="article:modified_time" content="" id="articleModifiedTime">
+    <meta property="article:author" content="Harsh Sharma">
+    <meta property="article:section" content="" id="articleSection">
+    <meta property="article:tag" content="" id="articleTags">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@harshsharma">
+    <meta name="twitter:title" content="" id="twitterTitle">
+    <meta name="twitter:description" content="" id="twitterDescription">
+    <meta name="twitter:image" content="" id="twitterImage">
+
+    <!-- Mobile & PWA Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="" id="appleTitle">
+
+    <!-- Canonical URL -->
+    <link id="canonicalLink" rel="canonical" href="">
+
+    <!-- Performance Optimizations -->
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script src="/assets/js/main.js" defer></script>
+    <link rel="preload" as="image" href="/assets/img/default-blog-image.jpg">
+    <link rel="preload" as="image" href="/assets/img/default-og.jpg">
+    <link rel="preload" as="image" href="/assets/img/default-twitter.jpg">
+    <link rel="preload" as="image" href="/assets/img/placeholder.jpg">
+    <link rel="preload" as="image" href="/assets/img/og-image.jpg">
+    <link rel="preload" as="image" href="/assets/img/twitter-image.jpg">
+
+    <script>
+        // Enhanced SEO meta tags update function
+        function updateMetaTags(blogData) {
+            const currentUrl = window.location.href;
+            const currentDate = new Date().toISOString();
+            
+            // Basic meta tags
+            const title = `${blogData.title || 'Blog Post'} | Harsh Sharma`;
+            document.getElementById('pageTitle').textContent = title;
+            document.getElementById('metaDescription').content = blogData.description || '';
+            document.getElementById('metaKeywords').content = `${blogData.keywords || ''}, ${blogData.category || ''}, Harsh Sharma blog`;
+
+            // Open Graph tags
+            document.getElementById('ogTitle').content = title;
+            document.getElementById('ogDescription').content = blogData.description || '';
+            document.getElementById('ogImage').content = blogData.imageUrl || '';
+            document.getElementById('ogUrl').content = currentUrl;
+            document.getElementById('articlePublishedTime').content = blogData.publishedDate || currentDate;
+            document.getElementById('articleModifiedTime').content = blogData.modifiedDate || currentDate;
+            document.getElementById('articleSection').content = blogData.category || '';
+            document.getElementById('articleTags').content = blogData.tags?.join(', ') || '';
+
+            // Twitter Card tags
+            document.getElementById('twitterTitle').content = title;
+            document.getElementById('twitterDescription').content = blogData.description || '';
+            document.getElementById('twitterImage').content = blogData.imageUrl || '';
+
+            // Mobile & PWA tags
+            document.getElementById('appleTitle').content = title;
+
+            // Canonical URL
+            document.getElementById('canonicalLink').href = currentUrl;
+
+            // Update Schema.org JSON-LD
+            updateStructuredData(blogData);
+        }
+
+        // Update structured data
+        function updateStructuredData(blogData) {
+            const structuredData = {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": window.location.href
+                },
+                "headline": blogData.title || "Blog Post",
+                "description": blogData.description || "",
+                "image": blogData.imageUrl || "",
+                "datePublished": blogData.publishedDate || new Date().toISOString(),
+                "dateModified": blogData.modifiedDate || new Date().toISOString(),
+                "author": {
+                    "@type": "Person",
+                    "name": "Harsh Sharma",
+                    "url": "https://harshsharmaqa.tech"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Harsh Sharma Blog",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://harshsharmaqa.tech/assets/img/logo.png"
+                    }
+                }
+            };
+
+            const scriptTag = document.querySelector('script[type="application/ld+json"]');
+            scriptTag.textContent = JSON.stringify(structuredData);
+        }
+
+        // Initialize meta tags when blog data is loaded
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const blogId = urlParams.get('id');
+                
+                // Fetch blog data from your database/API
+                const blogData = await fetchBlogData(blogId);
+                updateMetaTags(blogData);
+            } catch (error) {
+                console.error('Error loading blog data:', error);
+            }
+        });
+    </script>
+
+    <!-- Critical CSS -->
+    <style>
+        :root {
+            /* Primary theme colors */
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            
+            /* UI colors */
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #1e293b;
+            
+            /* Feedback colors */
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            
+            /* Design tokens */
+            --border-radius-sm: 0.5rem;
+            --border-radius-md: 1rem;
+            --border-radius-lg: 1.5rem;
+            --transition-fast: 0.2s;
+            --transition-normal: 0.3s;
+            --transition-slow: 0.5s;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-3xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Typography */
+            --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+            --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            --line-height-tight: 1.25;
+            --line-height-normal: 1.5;
+            --line-height-relaxed: 1.7;
+            --letter-spacing-tight: -0.025em;
+            --letter-spacing-normal: 0em;
+            --letter-spacing-wide: 0.025em;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            line-height: var(--line-height-relaxed);
+            font-size: clamp(16px, 1vw + 8px, 18px);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            scroll-behavior: smooth;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-normal) ease;
+            overflow-x: hidden;
+        }
+        
+        /* Enhanced Interactive Elements */
+        .blog-content a {
+            position: relative;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .blog-content a:hover {
+            color: var(--accent-color);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal) ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background-color: #0f172a;
+                --surface-color: #1e293b;
+                --text-color: #e2e8f0;
+                --primary-color: #3b82f6;
+                --secondary-color: #60a5fa;
+                --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+                --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+                --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
+            }
+
+            .navbar {
+                background: rgba(30, 41, 59, 0.95);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            main {
+                margin-top: 5rem;
+            }
+            
+            .prose {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+            
+            .lg\:col-span-4 {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+    <!-- Optimized CSS Loading -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous"></noscript>
+    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+
+    <!-- PWA Support with Enhanced Meta -->
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+    <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Optimized Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-icon-180x180.webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.webp">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.webp">
+    <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#2563eb">
+
+    <!-- Enhanced Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://harshsharmaqa.tech/blog"
+        },
+        "headline": "Blog Post",
+        "author": {
+            "@type": "Person",
+            "name": "Harsh Sharma",
+            "url": "https://harshsharmaqa.tech/about"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Harsh Sharma Blog",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://harshsharmaqa.tech/assets/img/logo.png",
+                "width": "600",
+                "height": "60"
+            }
+        },
+        "datePublished": "",
+        "dateModified": "",
+        "description": "",
+        "image": {
+            "@type": "ImageObject",
+            "url": "",
+            "height": 800,
+            "width": 1200
+        }
+    }
+    </script>
+
+    <!-- Optimized JavaScript Loading -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script defer src="gtag.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9587175436589607" crossorigin="anonymous"></script>
+    <!-- Optimized CSS Libraries with Performance Improvements -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
+    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
+    <script defer src="https://cdn.tailwindcss.com"></script>
+     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.webp">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.webp">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="robots" content="index, follow">
+    <script src="gtag.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCLG4MLPFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CCLG4MLPFX');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KWJWFTDK');</script>
+<!-- End Google Tag Manager -->
+ <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KWJWFTDK');</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Enhanced Navigation with Accessibility -->
+    <nav id="top" class="bg-white dark:bg-gray-800 shadow-lg fixed w-full z-50 backdrop-blur-sm bg-opacity-90 transition-all duration-300" style="top: 0;">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Enhanced Logo and Brand with Animation -->
+           <a class='text-3xl font-bold text-gradient hover:text-blue-600 transition-all duration-300 flex items-center gap-3 group' href='/'>
+<i class="fas fa-laptop-code text-2xl group-hover:animate-pulse"></i>
+<span class="hidden sm:inline">Harsh Sharma</span>
+</a>
+                <!-- Enhanced Navigation Links with Hover Effects -->
+                <nav class="flex items-center space-x-6" aria-label="Main navigation">
+                    <a class='group text-gray-600 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-300 flex items-center gap-2' href='/' aria-label="Home">
+                        <i class="fas fa-home transform group-hover:scale-110 transition-transform duration-300" aria-hidden="true"></i>
+                        <span class="hidden sm:inline transform group-hover:translate-x-1 transition-transform duration-300">Home</span>
+                    </a>
+                    <a class='group text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 flex items-center gap-2' href='/blogs' aria-label="Blog">
+                        <i class="fas fa-blog transform group-hover:scale-110 transition-transform duration-300" aria-hidden="true"></i>
+                        <span class="hidden sm:inline transform group-hover:translate-x-1 transition-transform duration-300">Blog</span>
+                    </a>
+                    <a class='group text-gray-600 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-300 flex items-center gap-2' href='/about' aria-label="About">
+                        <i class="fas fa-user transform group-hover:scale-110 transition-transform duration-300" aria-hidden="true"></i>
+                        <span class="hidden sm:inline transform group-hover:translate-x-1 transition-transform duration-300">About</span>
+                    </a>
+                    <a class='group text-gray-600 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-300 flex items-center gap-2' href='/contact' aria-label="Contact">
+                        <i class="fas fa-envelope transform group-hover:scale-110 transition-transform duration-300" aria-hidden="true"></i>
+                        <span class="hidden sm:inline transform group-hover:translate-x-1 transition-transform duration-300">Contact</span>
+                    </a>
+                    <a class='group text-gray-600 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-300 flex items-center gap-2' href='/n8n' aria-label="N8N">
+                        <i class="fas fa-robot transform group-hover:scale-110 transition-transform duration-300" aria-hidden="true"></i>
+                        <span class="hidden sm:inline transform group-hover:translate-x-1 transition-transform duration-300">N8N</span>
+                    </a>    
+                </nav>
+            </div>
+        </div>
+    </nav>
+    <!-- Enhanced Main Content Layout with Improved UI/UX -->
+    <main id="main-content" class="container mx-auto mt-24 px-4 sm:px-6 lg:px-8 min-h-screen">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Blog Content Column with Enhanced Visual Hierarchy -->
+            <div class="lg:col-span-8 lg:order-1">
+                <article id="blogContent" class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-3xl prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-headings:text-blue-700 dark:prose-headings:text-blue-400 prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-md">
+                    <div class="loading flex flex-col items-center justify-center py-16">
+                        <div class="loading-animation relative">
+                            <div class="animate-spin rounded-full h-16 w-16 border-4 border-blue-500 border-t-transparent"></div>
+                            <div class="absolute top-0 left-0 animate-ping rounded-full h-16 w-16 border-4 border-blue-300 opacity-20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="fas fa-book text-blue-500 dark:text-blue-400 text-lg animate-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="loading-text mt-6 text-center">
+                            <p class="text-blue-600 dark:text-blue-400 font-semibold text-lg animate-pulse">Loading your content...</p>
+                            <p class="mt-2 text-gray-500 dark:text-gray-400 text-sm">Please wait while we prepare your reading experience</p>
+                            <div class="mt-4 flex justify-center space-x-1">
+                                <span class="inline-block w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0s"></span>
+                                <span class="inline-block w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                <span class="inline-block w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Enhanced Table of Contents with Better Navigation -->
+            <div class="lg:col-span-4 lg:order-2">
+                <aside class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 transition-all duration-300 hover:shadow-lg" id="tableOfContents">
+                    <div class="flex items-center space-x-3 mb-6 border-b pb-4 dark:border-gray-700">
+                        <i class="fas fa-list-ul text-blue-600 dark:text-blue-400 text-xl"></i>
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Quick Navigation</h2>
+                    </div>
+                    <nav class="toc-nav space-y-3" aria-label="Table of contents navigation">
+                        <div class="search-container mb-4">
+                            <div class="relative group">
+                                <input type="search" 
+                                       placeholder="Search in article..." 
+                                       class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-gray-200 transition-all duration-300 border border-transparent focus:border-blue-300"
+                                       aria-label="Search in article content">
+                                <i class="fas fa-search absolute right-3 top-3 text-gray-400 group-hover:text-blue-500 transition-colors duration-300"></i>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 max-h-[60vh] overflow-y-auto custom-scrollbar" id="tocList">
+                            <!-- Dynamic ToC will be inserted here -->
+                        </ul>
+                    </nav>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Enhanced Back Navigation with Modern UI/UX -->
+        <nav class="my-12 flex justify-center">
+            <a aria-label='Back to Blogs' 
+               class='group relative inline-flex items-center gap-3 px-8 py-4 text-lg font-medium text-blue-600 bg-white border-2 border-blue-600 rounded-full overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 ease-out transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-400 dark:hover:border-blue-300' 
+               href='/blogs'>
+                <!-- Animated background gradient on hover -->
+                <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"></span>
+                
+                <!-- Icon with enhanced animation -->
+                <i class="fas fa-arrow-left relative z-10 transition-transform duration-500 ease-out group-hover:transform group-hover:-translate-x-2 group-hover:text-white"></i>
+                
+                <!-- Text content with underline animation -->
+                <span class="relative z-10 group-hover:text-white transition-colors duration-500">
+                    Back to Blogs
+                    <span class="absolute bottom-0 left-0 w-full h-0.5 bg-white transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out"></span>
+                </span>
+                
+                <!-- Interactive ripple effect -->
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 rounded-full bg-blue-200 opacity-50 group-hover:w-[300%] group-hover:h-[300%] transition-all duration-700 ease-out"></span>
+            </a>
+        </nav>
+    </main>
+    <style>
+        /* Enhanced scrollbar styling */
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(59, 130, 246, 0.6) rgba(226, 232, 240, 0.1);
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(226, 232, 240, 0.1);
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.6), rgba(37, 99, 235, 0.8));
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.2s ease;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 1));
+            border: 1px solid transparent;
+        }
+
+        /* Enhanced animation with smoother easing */
+        @keyframes bounceLeft {
+            0%, 100% { 
+                transform: translateX(0);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% { 
+                transform: translateX(-6px);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+
+        .animate-bounceLeft {
+            animation: bounceLeft 1.2s infinite;
+            will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-bounceLeft {
+                animation: none;
+            }
+        }
+    </style>
+
+
+ 
+<!-- Enhanced Footer with Animation -->
+<footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12 mt-20">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Contact Info -->
+            <div class="space-y-4 transform hover:scale-105 transition-transform duration-300">
+                <h3 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Contact</h3>
+                <div class="space-y-2">
+                    <a href="mailto:harshsharmaqa@gmail.com" class="flex items-center space-x-3 hover:text-blue-400 transition-colors duration-300">
+                        <i class="fas fa-envelope text-blue-400"></i>
+                        <span>harshsharmaqa@gmail.com</span>
+                    </a>
+                    <p class="flex items-center space-x-3">
+                        <i class="fas fa-phone text-green-400"></i>
+                        <span>+91 8347223122</span>
+                    </p>
+                    <p class="flex items-center space-x-3">
+                        <i class="fas fa-map-marker-alt text-red-400"></i>
+                        <span>Nadiad, Gujarat, India</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-4 transform hover:scale-105 transition-transform duration-300">
+                <h3 class="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="/" class="hover:text-blue-400 transition-colors duration-300 flex items-center space-x-2">
+                        <i class="fas fa-home"></i><span>Home</span>
+                    </a></li>
+                    <li><a href="/blogs" class="hover:text-blue-400 transition-colors duration-300 flex items-center space-x-2">
+                        <i class="fas fa-blog"></i><span>Blog</span>
+                    </a></li>
+                    <li><a href="/contact" class="hover:text-blue-400 transition-colors duration-300 flex items-center space-x-2">
+                        <i class="fas fa-envelope"></i><span>Contact</span>
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Social Links -->
+            <div class="space-y-4 transform hover:scale-105 transition-transform duration-300">
+                <h3 class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Connect</h3>
+                <div class="flex space-x-6">
+                    <a href="https://www.linkedin.com/in/harsh-sharma-qa" class="hover:text-blue-400 transition-colors duration-300">
+                        <i class="fab fa-linkedin fa-2x"></i>
+                    </a>
+                    <a href="https://github.com/harshsharmaqa" class="hover:text-gray-400 transition-colors duration-300">
+                        <i class="fab fa-github fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+            <p class="text-gray-400">&copy; <script>document.write(new Date().getFullYear())</script> Harsh Sharma. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- Core JavaScript -->
+    <script type="module">
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCeqnstsolQ7ypJIlGiC0KvEv4pKk4JV7o",
+            authDomain: "login-e8086.firebaseapp.com", 
+            projectId: "login-e8086",
+            storageBucket: "login-e8086.appspot.com",
+            messagingSenderId: "13482086131",
+            appId: "1:13482086131:web:31e8aad8911580e0083186",
+            measurementId: "G-8VQ8ME6J88"
+        };
+
+        // Firebase Initialization
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, query, collection, where, getDocs } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Utility Functions
+        const getBlogIdFromUrl = () => new URLSearchParams(window.location.search).get('id');
+
+        const updateMetaTags = (blog) => {
+            const { title, description, imageUrl } = blog;
+            const currentUrl = window.location.href;
+            
+            document.title = `${title} | Harsh Sharma`;
+            document.getElementById('metaDescription').content = description.replace(/<[^>]*>/g, '').slice(0, 160) + '...'; // Remove HTML tags
+            document.getElementById('ogTitle').content = title;
+            document.getElementById('ogDescription').content = description.replace(/<[^>]*>/g, '').slice(0, 160) + '...'; // Remove HTML tags
+            document.getElementById('ogImage').content = imageUrl || 'default-image.jpg'; // Fallback to a default image if none provided
+            document.getElementById('ogUrl').content = currentUrl;
+            document.getElementById('canonicalLink').href = currentUrl;
+        };
+
+        // Reading Progress Tracking
+        const updateReadingProgress = () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('readingProgress').style.width = `${scrolled}%`;
+        };
+
+        window.addEventListener('scroll', updateReadingProgress);
+
+async function loadBlog() {
+    const blogId = getBlogIdFromUrl();
+    if (!blogId) {
+        showError('Blog post not found', 'Please check the URL and try again');
+        return;
+    }
+
+            try {
+                const docSnap = await getDoc(doc(db, 'blogs', blogId));
+                if (docSnap.exists()) {
+                    const blog = docSnap.data();
+                    displayBlog(blog);
+                    loadRelatedBlogs(blog.category);
+                    updateMetaTags(blog);
+                    generateTableOfContents(blog.description);
+                } else {
+                    showError('Blog not found');
+                }
+            } catch (error) {
+                console.error("Error loading blog:", error);
+                showError('Error loading blog');
+            }
+        }
+
+function displayBlog(blog) {
+    const readingTime = Math.ceil(blog.description.split(' ').length / 200);
+    const content = document.getElementById('blogContent');
+    
+    content.innerHTML = `
+        <article class="blog-post">
+            <header class="blog-header mb-8">
+                <h1 class="blog-title text-4xl font-bold mb-4 text-gray-900 dark:text-white leading-tight">
+                    ${blog.title}
+                </h1>
+                
+                <div class="blog-meta flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+                    <div class="flex items-center">
+                        <img src="/assets/img/profile.webp"
+
+                             alt="Author" 
+                             class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <span class="font-medium">Harsh Sharma</span>
+                            <time datetime="${blog.uploadedDate}" class="block text-xs">
+                                ${new Date(blog.uploadedDate).toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                })}
+                            </time>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center">
+                            <i class="far fa-clock mr-2"></i>
+                            ${readingTime} min read
+                        </span>
+                        <span class="flex items-center">
+                            <i class="far fa-eye mr-2"></i>
+                            ${blog.views || 0} views
+                        </span>
+                    </div>
+                </div>
+
+                <div class="blog-categories mt-4 flex flex-wrap gap-2">
+                    <span class="category-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                        ${blog.category}
+                    </span>
+                    ${blog.tags ? blog.tags.map(tag => `
+                        <span class="tag-badge px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+                            #${tag}
+                        </span>
+                    `).join('') : ''}
+                </div>
+            </header>
+
+<div class="featured-image-container mb-8 relative rounded-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
+    <!-- Progressive image loading container -->
+    <div class="aspect-w-16 aspect-h-9 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 animate-pulse">
+        <img class="blog-image w-full h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out filter hover:brightness-110" 
+             src="${blog.imageUrl}" 
+             alt="${blog.title || 'Blog Post Image'}" 
+             loading="lazy" 
+             decoding="async" 
+             fetchpriority="high"
+             onerror="this.src='/assets/img/default-blog-image.jpg'; this.onerror=null;" 
+             onload="this.parentElement.classList.remove('animate-pulse')">
+    </div>
+
+    <!-- Enhanced overlay with gradient and metadata -->
+    <div class="image-overlay absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black/80 opacity-0 group-hover:opacity-100 transition-all duration-500">
+        <div class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+            <div class="flex items-center gap-4 text-white/95 text-lg backdrop-blur-sm bg-black/20 rounded-xl p-4">
+                <span class="flex items-center gap-3 border-r pr-4 border-white/20">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    <time datetime="${blog.publishDate}" class="font-medium">${new Date(blog.publishDate).toLocaleDateString()}</time>
+                </span>
+                <span class="flex items-center gap-3">
+                    <i class="fas fa-clock text-blue-400"></i>
+                    <span class="font-medium">${blog.readTime || '5 min read'}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="blog-content prose lg:prose-xl max-w-none mb-12 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300">
+    <div class="markdown-content leading-relaxed text-gray-800 dark:text-gray-200">
+        ${blog.description}
+    </div>
+</div>
+
+<footer class="blog-footer mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
+    <div class="author-bio bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+        <div class="flex items-center gap-6">
+            <div class="relative group">
+                <img src="/assets/img/profile.webp" 
+                     alt="Harsh Sharma" 
+                     class="w-20 h-20 rounded-full ring-4 ring-blue-400 transform group-hover:scale-105 transition-all duration-300">
+                <div class="absolute inset-0 rounded-full bg-blue-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">Harsh Sharma</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-lg mt-1">Technical Content Writer & QA Engineer</p>
+                <div class="mt-4 flex gap-4">
+                    <a href="https://twitter.com/harshsharma" 
+                       class="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors duration-300 group"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-twitter text-xl group-hover:rotate-12 transition-transform duration-300"></i>
+                        <span class="text-sm font-medium">Follow on Twitter</span>
+                    </a>
+                    <a href="https://linkedin.com/in/harshsharmaqa" 
+                       class="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors duration-300 group"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-linkedin text-xl group-hover:rotate-12 transition-transform duration-300"></i>
+                        <span class="text-sm font-medium">Connect on LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</article>
+`;
+}
+function generateTableOfContents(content) {
+    const headings = content.match(/<h[2-3][^>]*>(.*?)<\/h[2-3]>/g) || [];
+    const toc = document.getElementById('tableOfContents');
+    
+    let processedContent = content;
+    const headingData = headings.map((heading, index) => {
+        const headingText = heading.replace(/<[^>]+>/g, '');
+        const headingId = `heading-${index}`;
+        processedContent = processedContent.replace(
+            heading,
+            heading.replace('>', ` id="${headingId}">`)
+        );
+        return { text: headingText, id: headingId };
+    });
+
+    document.querySelector('.blog-content').innerHTML = processedContent;
+
+    toc.innerHTML = `
+        <div class="toc-container bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 backdrop-blur-sm transform hover:scale-[1.02] transition-all duration-300">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3 bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
+                <i class="fas fa-list-ul text-blue-500 animate-pulse"></i>
+                Table of Contents
+            </h2>
+            
+            <div class="relative group">
+                <input type="text" 
+                    id="tocSearch"
+                    placeholder="Search contents..." 
+                    class="w-full px-4 py-3 mb-4 rounded-xl bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 focus:ring-4 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-300 placeholder-gray-400 dark:placeholder-gray-500"
+                >
+                <i class="fas fa-search absolute right-4 top-3.5 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300"></i>
+            </div>
+
+            <nav class="toc-nav space-y-2.5 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
+                ${headingData.map((heading, index) => `
+                    <a href="#${heading.id}" 
+                       class="toc-link group flex items-center py-3 px-4 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-xl transition-all duration-300 ${index === 0 ? 'active bg-blue-50 dark:bg-blue-900/30' : ''}"
+                       data-heading="${heading.id}">
+                        <span class="mr-3 text-blue-500 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1">
+                            <i class="fas fa-angle-right"></i>
+                        </span>
+                        <span class="line-clamp-1 font-medium">${heading.text}</span>
+                    </a>
+                `).join('')}
+            </nav>
+
+            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700">
+                
+            </div>
+        </div>
+    `;
+
+    // Initialize search with debounce 
+    const searchInput = document.getElementById('tocSearch');
+    if (searchInput) {
+        let debounceTimer;
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const searchTerm = e.target.value.toLowerCase();
+                document.querySelectorAll('.toc-link').forEach(link => {
+                    const text = link.textContent.toLowerCase();
+                    const matches = text.includes(searchTerm);
+                    link.style.display = matches ? 'flex' : 'none';
+                    if (matches) {
+                        link.style.animation = 'fadeIn 0.3s ease-in-out';
+                    }
+                });
+            }, 200);
+        });
+    }
+
+    // Enhanced scrollbar and animations
+    const style = document.createElement('style');
+    style.textContent = `
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .toc-container {
+                position: sticky;
+                top: 80px;
+                max-height: calc(100vh - 100px);
+                overflow-y: auto;
+                margin: 0 -1rem;
+                border-radius: 0;
+                padding: 1.5rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .toc-container h2 {
+                font-size: 1.5rem;
+            }
+            .toc-link {
+                padding: 0.75rem 1rem;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    initializeTableOfContents(headingData);
+}
+
+function initializeTableOfContents(headingData) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const activeId = entry.target.id;
+                document.querySelectorAll('.toc-link').forEach(link => {
+                    link.classList.toggle('active', 
+                        link.getAttribute('data-heading') === activeId
+                    );
+                });
+            }
+        });
+    }, {
+        rootMargin: '-20% 0px -80% 0px'
+    });
+
+    headingData.forEach(heading => {
+        const element = document.getElementById(heading.id);
+        if (element) observer.observe(element);
+    });
+
+    document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('data-heading');
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                const headerOffset = 100;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+async function loadRelatedBlogs(category) {
+    try {
+        const querySnapshot = await getDocs(
+            query(collection(db, 'blogs'), 
+                  where('category', '==', category),
+                  where('id', '!=', getBlogIdFromUrl()),
+                  limit(3))
+        );
+
+        const relatedBlogsHtml = `
+            <section class="related-posts mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-6">Related Articles</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    ${querySnapshot.docs.map(doc => {
+                        const blog = doc.data();
+                        return `
+                            <article class="related-post-card group">
+                                <a href="/blog?id=${doc.id}" 
+                                   class="block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                    <div class="relative h-48">
+                                        <img src="${blog.imageUrl}" 
+                                             alt="${blog.title}"
+                                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
+                                             loading="lazy">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="text-lg font-semibold mb-2 group-hover:text-blue-600 transition-colors">
+                                            ${blog.title}
+                                        </h3>
+                                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">
+                                            ${blog.description.replace(/<[^>]*>/g, '').slice(0, 120)}...
+                                        </p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-sm text-blue-600 dark:text-blue-400">
+                                                Read more →
+                                            </span>
+                                            <span class="text-sm text-gray-500">
+                                                ${new Date(blog.uploadedDate).toLocaleDateString()}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </article>
+                        `;
+                    }).join('')}
+                </div>
+            </section>
+        `;
+
+        document.getElementById('relatedBlogs').innerHTML = relatedBlogsHtml;
+    } catch (error) {
+        console.error("Error loading related blogs:", error);
+    }
+}
+
+function showError(title, message) {
+    document.getElementById('blogContent').innerHTML = `
+        <div class="error-container text-center py-20 px-4">
+            <div class="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 rounded-2xl p-8 max-w-2xl mx-auto shadow-xl transform hover:scale-[1.02] transition-all duration-300">
+                <div class="animate-bounce mb-6">
+                    <i class="fas fa-exclamation-triangle text-red-500 dark:text-red-400 text-5xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-red-400 dark:from-red-400 dark:to-red-300 mb-4">${title}</h2>
+                <p class="text-gray-700 dark:text-gray-300 text-lg leading-relaxed mb-8">${message}</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="window.location.href='/blogs'" 
+                            class="group relative px-8 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white text-lg font-medium rounded-xl hover:from-red-700 hover:to-red-600 transform hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                        <span class="flex items-center gap-2">
+                            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform duration-300"></i>
+                            Return to Blogs
+                        </span>
+                        <div class="absolute inset-0 rounded-xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                    <button onclick="window.location.reload()" 
+                            class="px-8 py-3 border-2 border-red-500 text-red-500 dark:text-red-400 text-lg font-medium rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transform hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadBlog);
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(console.error);
+            });
+        }
+    </script>
+<!-- Enhanced Back to Top Component -->
+<button id="backToTop" 
+        class="btn btn-primary rounded-circle" 
+        aria-label="Back to top of page"
+        data-bs-toggle="tooltip" 
+        data-bs-placement="left" 
+        title="Scroll to top"
+        style="display: none;">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<script>
+    (() => {
+        const raf = window.requestAnimationFrame || 
+                   window.webkitRequestAnimationFrame || 
+                   window.mozRequestAnimationFrame;
+
+        class BackToTop {
+            constructor() {
+                this.button = document.getElementById('backToTop');
+                this.scrolling = false;
+                this.initializeEventListeners();
+                this.setupTooltip();
+                this.handleScroll();
+            }
+
+            handleScroll() {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        this.button.style.display = 'flex';
+                    } else {
+                        this.button.style.display = 'none';
+                    }
+                });
+            }
+
+            smoothScrollToTop() {
+                if (this.scrolling) return;
+                this.scrolling = true;
+
+                const duration = 800;
+                const start = window.pageYOffset;
+                const startTime = performance.now();
+
+                const scroll = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const easeInOutCubic = progress => 
+                        progress < 0.5
+                            ? 4 * progress * progress * progress
+                            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+                    window.scrollTo(0, start * (1 - easeInOutCubic(progress)));
+
+                    if (progress < 1) {
+                        raf(scroll);
+                    } else {
+                        this.scrolling = false;
+                    }
+                };
+
+                raf(scroll);
+            }
+
+            initializeEventListeners() {
+                this.button.addEventListener('click', () => this.smoothScrollToTop());
+                this.button.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.smoothScrollToTop();
+                    }
+                });
+            }
+
+            setupTooltip() {
+                new bootstrap.Tooltip(this.button, {
+                    trigger: 'hover focus',
+                    animation: true
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => new BackToTop());
+    })();
+</script>
+
+<style>
+    #backToTop {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1050;
+        width: 45px;
+        height: 45px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        opacity: 0.8;
+    }
+
+    #backToTop i {
+        font-size: 20px;
+        color: white;
+    }
+
+    #backToTop:hover,
+    #backToTop:focus {
+        transform: translateY(-3px);
+        opacity: 1;
+    }
+
+    #backToTop:active {
+        transform: translateY(-1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #backToTop {
+            transition: none;
+        }
+    }
+</style>
+<!-- Add Font Awesome for the arrow icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</body>
+</html>

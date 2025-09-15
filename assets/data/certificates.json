@@ -1,0 +1,14 @@
+{
+  "certificates": [
+    {
+      "title": "Software Testing Fundamentals",
+      "date": "May 2021",
+      "icon": "bx bx-certification"
+    },
+    {
+      "title": "Intro to Graphic Design with Photoshop",
+      "date": "September 2020",
+      "icon": "bx bx-palette"
+    }
+  ]
+}

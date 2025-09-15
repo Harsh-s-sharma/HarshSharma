@@ -1,0 +1,39 @@
+{
+    "meta": {
+        "title": "Harsh Sharma - Senior Manual QA Engineer | Software Testing Expert | Quality Assurance Professional",
+        "description": "Expert Manual QA Engineer with 5+ years experience in Software Testing, Test Automation, and Quality Assurance. Specializing in Web Application Testing, API Testing, Mobile Testing, and Performance Testing. Proven track record in Agile environments using JIRA, Selenium, and Postman.",
+        "keywords": "Manual Testing Expert, QA Engineer, Software Testing Professional, Test Automation Specialist, JIRA Expert, Selenium Testing, API Testing, Web Application Testing, Mobile App Testing, Performance Testing, Quality Assurance Lead, Bug Tracking Specialist, Test Case Design, Regression Testing, User Acceptance Testing, Cross-browser Testing, Agile Testing, Test Management, WordPress Testing, E-commerce Testing",
+        "author": "Harsh Sharma - QA Testing Expert",
+        "og": {
+            "title": "Harsh Sharma - Senior Manual QA Engineer | Software Testing Expert",
+            "description": "Senior QA Engineer specializing in Manual Testing, Test Automation, and comprehensive Quality Assurance. Expert in Web, API, and Mobile Testing with proven experience in E-commerce and WordPress projects.",
+            "image": "https://harshsharmaqa.online/assets/img/profile.jpg",
+            "url": "https://harshsharmaqa.online/",
+            "type": "website",
+            "siteName": "Harsh Sharma - QA Testing Expert"
+        },
+        "twitter": {
+            "card": "summary_large_image",
+            "site": "@harshsharmaqa",
+            "title": "Harsh Sharma - Manual Testing & QA Expert",
+            "description": "Senior QA Engineer with expertise in Manual Testing, Test Automation, and Quality Assurance. Specialized in Web, API, and Mobile Testing."
+        }
+    },
+    "schema": {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Harsh Sharma",
+        "jobTitle": "Senior Manual QA Engineer",
+        "url": "https://harshsharmaqa.online",
+        "sameAs": [
+            "https://linkedin.com/in/harshsharmaqa",
+            "https://github.com/harshsharmaqa"
+        ]
+    },
+    "adsense": {
+        "client": "ca-pub-9587175436589607",
+        "slots": {
+            "mainContent": "9081772340"
+        }
+    }
+}

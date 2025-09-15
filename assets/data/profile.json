@@ -1,0 +1,18 @@
+{
+  "name": "Harsh Sharma",
+  "title": "QA Engineer & Software Tester",
+  "description": "Experienced QA professional specializing in software testing and quality assurance",
+  "social": {
+    "linkedin": "https://linkedin.com/in/harshsharmaqa",
+    "github": "https://github.com/harshsharmaqa",
+    "email": "contact@harshsharmaqa.online"
+  },
+  "navigation": [
+    { "name": "About", "href": "#about" },
+    { "name": "Experience", "href": "#experience" },
+    { "name": "Projects", "href": "#projects" },
+    { "name": "Skills", "href": "#skills" },
+    { "name": "Education", "href": "#education" },
+    { "name": "Contact", "href": "#contact" }
+  ]
+}

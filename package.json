@@ -1,0 +1,44 @@
+{
+  "name": "harshsharmaqa.online",
+  "version": "1.0.0",
+  "main": "gtag.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "deploy": "node deploy.js",
+    "deploy:local": "node deploy.js",
+    "deploy:internet": "npm run deploy && echo 'For internet access, run: npx ngrok http 3000'",
+    "deploy:netlify": "node deploy-to-netlify.js",
+    "tunnel": "npx ngrok http 3000",
+    "tunnel:update": "npm install -g ngrok@latest && ngrok --version",
+    "ngrok": "node scripts/ngrok-helper.js",
+    "ngrok:version": "node scripts/ngrok-helper.js version",
+    "ngrok:update": "node scripts/ngrok-helper.js update",
+    "ngrok:start": "node scripts/ngrok-helper.js start",
+    "ngrok:kill": "node scripts/ngrok-helper.js kill",
+    "global": "npm run start",
+    "global:dev": "npm run dev",
+    "global:prod": "npm run serve:prod",
+    "optimize": "npm run optimize:images && npm run optimize:css",
+    "optimize:images": "imagemin assets/img/*.{jpg,png} --out-dir=assets/img/optimized",
+    "optimize:css": "cleancss -o style.min.css style.css",
+    "serve:prod": "NODE_ENV=production node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "imagemin-cli": "^7.0.0",
+    "ngrok": "^5.0.0-beta.2",
+    "nodemon": "^3.1.10",
+    "terser": "^5.43.1"
+  }
+}

@@ -1,0 +1,81 @@
+{
+    "name": "Vipul Badhik",
+    "email": "badhik.vipul@gmail.com",
+    "phone": "+91 97274 25831",
+    "address": "A11, Shravaknagar Society, Ashram Road, Usmanpura, Ahmedabad, India",
+    "linkedin": "https://linkedin.com/in/VipulBadhik",
+    "summary": "General Manager with over 7 years of experience in driving business growth through strategic sales initiatives. Demonstrated success in achieving significant revenue growth, optimizing sales processes, and enhancing customer relationships.",
+    "experience": [
+        {
+            "title": "General Manager (Sales)",
+            "company": "Unlimited Unnati Pvt Ltd, Ahmedabad, Gujarat",
+            "duration": "November 2016 – Present",
+            "bullets": [
+                "Developed and executed innovative sales strategies, resulting in a 50% revenue increase in 2018/19 and a 100% increase in 2019/20.",
+                "Streamlined batch processes, enhancing efficiency and reducing sales cycle time by 20%, leading to faster project turnarounds and increased client satisfaction.",
+                "Managed high-ticket consulting projects worth over ₹5 Crore, driving substantial business growth and expanding market presence.",
+                "Improved customer retention by 30% through targeted relationship-building and referral generation strategies.",
+                "Mentored a sales team of 20+, consistently achieving sales targets by 15% on average."
+            ]
+        },
+        {
+            "title": "Senior Executive Sales",
+            "company": "Infocom Networks Pvt. Ltd. (Tradeindia), Rajkot, Gujarat",
+            "duration": "July 2016 – October 2016",
+            "bullets": [
+                "Achieved 120% of sales targets within three months by utilizing a consultative sales approach and identifying key client needs.",
+                "Cultivated and maintained relationships with over 50 key B2B clients, facilitating smoother operations and long-term partnerships.",
+                "Enhanced the client onboarding process, reducing time-to-activation by 25% and boosting customer satisfaction."
+            ]
+        },
+        {
+            "title": "HR Manager",
+            "company": "Sanjaybhai Rajguru College of Engineering, Rajkot, Gujarat",
+            "duration": "November 2013 – January 2016",
+            "bullets": [
+                "Managed recruitment and HR operations, overseeing the hiring of 100+ staff members and aligning with strategic goals.",
+                "Implemented HR policies that increased employee satisfaction by 20%, resulting in reduced turnover and higher productivity.",
+                "Introduced performance management systems, improving staff performance by 15% annually."
+            ]
+        },
+        {
+            "title": "HR Executive",
+            "company": "Infinity Infoway Pvt Ltd, Rajkot, Gujarat",
+            "duration": "May 2013 – October 2013",
+            "bullets": [
+                "Executed HR functions, including recruitment and compliance, leading to a 10% reduction in hiring time.",
+                "Supported senior management in strategies to enhance workforce productivity, resulting in a 5% increase in overall company performance."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "Master of Social Work (MSW)",
+            "institution": "Saurashtra University, Rajkot",
+            "duration": "April 2011 – April 2013"
+        },
+        {
+            "degree": "Bachelor of Arts (BA) in Literature",
+            "institution": "GM Bilakhiya College of Arts, Vanda, Gujarat",
+            "duration": "April 2008 – March 2011"
+        }
+    ],
+    "skills": [
+        "Sales Strategies",
+        "Business Coaching",
+        "High-Ticket Consulting",
+        "Referral Generation",
+        "Sales Cycle Management"
+    ],
+    "languages": [
+        "Gujarati: Full Professional Proficiency",
+        "Hindi: Full Professional Proficiency",
+        "English: Full Professional Proficiency"
+    ],
+    "interests": [
+        "Singing",
+        "Writing (Shayari & Poems)",
+        "Playing Cricket",
+        "Presenting"
+    ]
+}

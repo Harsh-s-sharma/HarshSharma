@@ -1,0 +1,29 @@
+{
+    "name": "Harsh Sharma",
+    "title": "Senior Manual QA Engineer",
+    "location": {
+        "city": "Nadiad",
+        "state": "Gujarat",
+        "country": "India"
+    },
+    "contact": {
+        "phone": "+91 834-722-3122",
+        "email": "harsh.sharma.sunil@gmail.com",
+        "linkedin": "https://linkedin.com/in/harshsharmaqa",
+        "github": "https://github.com/harshsharmaqa"
+    },
+    "about": "Experienced Manual QA Engineer with over 5 years of expertise in Software Testing and Quality Assurance. Specialized in Web Application Testing, API Testing, and Mobile Testing with a proven track record in Agile environments.",
+    "experience": [
+        {
+            "title": "Senior QA Engineer",
+            "company": "cmsMinds",
+            "location": "Anand, Gujarat",
+            "period": {
+                "start": "Feb 2021",
+                "end": "Present",
+                "status": "current"
+            },
+            "description": "Lead QA engineer responsible for ensuring software quality through comprehensive testing methodologies."
+        }
+    ]
+}

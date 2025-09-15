@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "Harsh Sharma",
+    "icon": "fas fa-code",
+    "link": "/"
+  },
+  "links": [
+    {
+      "name": "Home",
+      "icon": "fas fa-home",
+      "link": "/",
+      "active": true
+    },
+    {
+      "name": "Blog",
+      "icon": "fas fa-blog",
+      "link": "/blogs"
+    },
+    {
+      "name": "Contact",
+      "icon": "fas fa-envelope",
+      "link": "/contact"
+    }
+  ]
+}

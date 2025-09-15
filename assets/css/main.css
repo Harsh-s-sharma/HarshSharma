@@ -1,0 +1,213 @@
+:root {
+    --primary: #3B82F6;
+    --secondary: #1E40AF;
+    --text-primary: #1F2937;
+    --text-secondary: #4B5563;
+    --bg-primary: #F9FAFB;
+    --bg-secondary: #F3F4F6;
+}
+
+/* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Sections */
+.section {
+    scroll-margin-top: 5rem;
+    padding: 4rem 0;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+}
+
+/* Utility Classes */
+.prose {
+    max-width: 65ch;
+    margin: 0 auto;
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, var(--bg-color) 0%, #EEF2FF 100%);
+}
+
+/* Add these styles at the end of main.css */
+
+/* === AUTOMATIC LINE DESIGN SYSTEM === */
+
+/* Elegant decorative lines */
+.elegant-divider {
+  position: relative;
+  margin: 2.5rem 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #3B82F6 20%, #1E40AF 50%, #3B82F6 80%, transparent);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.elegant-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4) 50%, transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Decorative section separators */
+.section-divider {
+  position: relative;
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.section-divider::before {
+  content: '';
+  display: inline-block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3B82F6, #1E40AF);
+  border-radius: 2px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-divider::after {
+  content: '◆';
+  display: block;
+  font-size: 1.2rem;
+  color: #3B82F6;
+  margin: 0.5rem auto;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Gradient line variations */
+.gradient-line {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(59, 130, 246, 0.1) 20%, 
+    rgba(59, 130, 246, 0.5) 50%, 
+    rgba(59, 130, 246, 0.1) 80%, 
+    transparent 100%
+  );
+  margin: 2rem 0;
+  position: relative;
+}
+
+.gradient-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #3B82F6;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Floating decorative elements */
+.decorative-line {
+  position: relative;
+  margin: 2rem 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #3B82F6, transparent);
+  opacity: 0.7;
+}
+
+.decorative-line.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .elegant-divider,
+  .gradient-line {
+    margin: 1.5rem 0;
+  }
+  
+  .section-divider {
+    margin: 2rem 0;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .elegant-divider {
+    background: linear-gradient(90deg, transparent, #60A5FA 20%, #3B82F6 50%, #60A5FA 80%, transparent);
+  }
+  
+  .section-divider::before {
+    background: linear-gradient(90deg, #60A5FA, #3B82F6);
+  }
+  
+  .section-divider::after {
+    color: #60A5FA;
+  }
+  
+  .gradient-line {
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(96, 165, 250, 0.1) 20%, 
+      rgba(96, 165, 250, 0.5) 50%, 
+      rgba(96, 165, 250, 0.1) 80%, 
+      transparent 100%
+    );
+  }
+  
+  .gradient-line::after {
+    background: #60A5FA;
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+  }
+}

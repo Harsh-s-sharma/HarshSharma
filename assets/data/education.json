@@ -1,0 +1,23 @@
+{
+  "education": [
+    {
+      "degree": "Master of Computer Applications in Computer Software Engineering",
+      "school": "CHAROTAR UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+      "location": "Anand",
+      "gpa": "7.82",
+      "period": "01/2017 - 01/2019"
+    },
+    {
+      "degree": "BCA in Information Technology",
+      "school": "Sardar Patel University",
+      "gpa": "6.08",
+      "period": "05/2014 - 05/2017"
+    },
+    {
+      "degree": "HSC",
+      "school": "New English School",
+      "percentile": "72.84",
+      "period": "11/2011 - 11/2012"
+    }
+  ]
+}

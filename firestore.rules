@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+        (request.auth.token.email == 'harsh.sharma.sunil@gmail.com' || 
+         request.auth.token.email == 'cmsminds2@gmail.com');
+    }
+
+    // Blogs collection rules
+    match /blogs/{blogId} {
+      // Anyone can read blogs
+      allow read: if true;
+      
+      // Only admins can create, update, or delete blogs
+      allow create, update, delete: if isAdmin();
+      
+      // Validate blog data structure
+      allow create, update: if request.resource.data.keys().hasAll([
+        'title', 
+        'description', 
+        'category',
+        'uploadedDate',
+        'publisherName'
+      ]) &&
+      request.resource.data.title is string &&
+      request.resource.data.title.size() > 0 &&
+      request.resource.data.description is string &&
+      request.resource.data.description.size() > 0 &&
+      request.resource.data.category is string &&
+      request.resource.data.publisherName is string;
+    }
+
+    // Meta collection rules
+    match /meta/{metaId} {
+      // Public can read meta information
+      allow read: if true;
+      
+      // Only admins can modify meta information
+      allow write: if isAdmin();
+    }
+
+    // Default deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+} 

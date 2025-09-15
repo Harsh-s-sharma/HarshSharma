@@ -1,0 +1,38 @@
+{
+  "categories": [
+    {
+      "name": "Testing",
+      "skills": [
+        {
+          "name": "Agile Testing",
+          "icon": "bx bx-test-tube"
+        },
+        {
+          "name": "Manual Testing",
+          "icon": "bx bx-bug"
+        },
+        {
+          "name": "Functional Testing",
+          "icon": "bx bx-check-circle"
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "skills": [
+        {
+          "name": "JIRA",
+          "icon": "bx bx-task"
+        },
+        {
+          "name": "Selenium IDE",
+          "icon": "bx bx-code-alt"
+        },
+        {
+          "name": "Postman API Basic",
+          "icon": "bx bx-code-alt"
+        }
+      ]
+    }
+  ]
+}

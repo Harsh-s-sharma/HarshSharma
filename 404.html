@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Harsh Sharma's Portfolio</title>
+    <meta name="description" content="Oops! The page you're looking for can't be found. Explore Harsh Sharma's portfolio, projects, and professional journey.">
+    <meta name="keywords" content="404, page not found, portfolio, Harsh Sharma, QA tester, projects, resume">
+    <meta name="author" content="Harsh Sharma">
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="7xw3dJ0lFL2wLOn8ZjAqpby--BHNM3RoivoMW0g9_ro" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harshsharma.tech/404">
+    <meta property="og:title" content="404 - Page Not Found | Harsh Sharma">
+    <meta property="og:description" content="Let's get you back on track! Explore my portfolio and discover amazing projects.">
+    <meta property="og:image" content="https://harshsharma.tech/assets/img/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://harshsharma.tech/404">
+    <meta property="twitter:title" content="404 - Page Not Found | Harsh Sharma">
+    <meta property="twitter:description" content="Let's get you back on track! Explore my portfolio and discover amazing projects.">
+    <meta property="twitter:image" content="https://harshsharma.tech/assets/img/logo.png">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://harshsharma.tech/404">
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.webp">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.webp">
+    <link rel="manifest" href="/site.webmanifest">
+    
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCLG4MLPFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CCLG4MLPFX');
+</script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "404 - Page Not Found",
+      "description": "Error page for Harsh Sharma's portfolio",
+      "url": "https://harshsharma.tech/404",
+      "publisher": {
+        "@type": "Person",
+        "name": "Harsh Sharma",
+        "url": "https://harshsharma.tech"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
+            --error-color: #e53e3e;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #f7fafc;
+            --text-secondary: #a0aec0;
+            --bg-primary: #1a202c;
+            --bg-secondary: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .error-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .error-content {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-404 {
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .error-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .error-description {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInRight 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .search-container {
+            margin: 2rem 0;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .search-form {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .helpful-links {
+            margin: 2rem 0;
+            animation: fadeIn 0.8s ease-out 1s both;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .link-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid #e2e8f0;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .link-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .link-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .link-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particle-float 6s linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--bg-primary);
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        .btn:focus,
+        .search-input:focus,
+        .search-button:focus,
+        .link-card:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .error-404,
+            .error-title,
+            .error-description,
+            .search-container,
+            .action-buttons,
+            .helpful-links {
+                animation: none;
+            }
+            
+            .particle {
+                animation: none;
+            }
+        }
+    </style>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KWJWFTDK');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation (same as index.html) -->
+    <nav id="top" class="bg-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Brand -->
+                <a class='text-3xl font-bold text-gradient hover:text-blue-600 transition-all duration-300 flex items-center gap-3 group' href='/'>
+                    <i class="fas fa-laptop-code text-2xl group-hover:animate-pulse"></i>
+                    <span class="hidden sm:inline">Harsh Sharma</span>
+                </a>
+                <div class="flex items-center space-x-6 md:space-x-8">
+                    <a class='text-gray-600 hover:text-blue-600 transition-colors duration-300 flex items-center' href='/'>
+                        <i class="fas fa-home text-xl"></i>
+                        <span class="hidden sm:inline ml-2">Home</span>
+                    </a>
+                    <a class='text-gray-600 hover:text-blue-600 transition-colors duration-300 flex items-center' href='/blogs'>
+                        <i class="fas fa-blog text-xl"></i>
+                        <span class="hidden sm:inline ml-2">Blog</span>
+                    </a>
+                    <a class='text-gray-600 hover:text-blue-600 transition-colors duration-300 flex items-center' href='/about.html'>
+                        <i class="fas fa-user text-xl"></i>
+                        <span class="hidden sm:inline ml-2">About</span>
+                    </a>
+                    <a class='text-gray-600 hover:text-blue-600 transition-colors duration-300 flex items-center' href='/contact'>
+                        <i class="fas fa-envelope text-xl"></i>
+                        <span class="hidden sm:inline ml-2">Contact</span>
+                    </a>
+                    <a class='text-gray-600 hover:text-blue-600 transition-colors duration-300 flex items-center' href='/n8n'>
+                        <i class="fas fa-robot text-xl"></i>
+                        <span class="hidden sm:inline ml-2">N8N</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <!-- Main Error Content -->
+    <main class="error-container" role="main">
+        <div class="error-content">
+            <div class="error-404" aria-label="Error 404">404</div>
+            <h1 class="error-title">Lost in the Digital Void?</h1>
+            <p class="error-description">
+                Don't worry, even the best developers get lost sometimes. 
+                Let's get you back to where you need to be.
+            </p>
+
+            <!-- Theme Toggle Button -->
+            <button 
+                class="theme-toggle" 
+                aria-label="Toggle dark mode"
+                type="button"
+                onclick="toggleTheme()"
+            >
+                <i class="bx bx-moon" id="theme-icon"></i>
+            </button>
+
+            <!-- Search Section -->
+            <section class="search-container">
+                <form 
+                    class="search-form" 
+                    onsubmit="handleSearch(event)"
+                    role="search"
+                >
+                    <input 
+                        type="search" 
+                        class="search-input" 
+                        placeholder="Search for pages..." 
+                        aria-label="Search site"
+                        id="search-input"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="search-button" 
+                        aria-label="Submit search"
+                    >
+                        <i class="bx bx-search"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Navigation Buttons -->
+            <nav class="action-buttons" aria-label="Main navigation">
+                <a 
+                    href="/" 
+                    class="btn btn-primary" 
+                    aria-label="Go to homepage"
+                >
+                    <i class="bx bx-home"></i>
+                    <span>Go Home</span>
+                </a>
+                <a 
+                    href="/about" 
+                    class="btn btn-secondary" 
+                    aria-label="Learn more about Harsh Sharma"
+                >
+                    <i class="bx bx-user"></i>
+                    <span>About Me</span>
+                </a>
+                <a 
+                    href="/contact" 
+                    class="btn btn-secondary" 
+                    aria-label="Contact Harsh Sharma"
+                >
+                    <i class="bx bx-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </nav>
+
+            <!-- Popular Links Section -->
+            <section class="helpful-links">
+                <h2 class="text-xl font-semibold mb-4 text-primary">
+                    Popular Destinations
+                </h2>
+                <div class="links-grid">
+                    <a 
+                        href="/projects" 
+                        class="link-card" 
+                        aria-label="View projects"
+                    >
+                        <div class="link-icon">
+                            <i class="bx bx-code-alt"></i>
+                        </div>
+                        <div class="link-title">Projects</div>
+                        <div class="link-description">Explore my latest work</div>
+                    </a>
+                    <a 
+                        href="/skills" 
+                        class="link-card" 
+                        aria-label="View skills"
+                    >
+                        <div class="link-icon">
+                            <i class="bx bx-wrench"></i>
+                        </div>
+                        <div class="link-title">Skills</div>
+                        <div class="link-description">Technologies I use</div>
+                    </a>
+                    <a 
+                        href="/experience" 
+                        class="link-card" 
+                        aria-label="View experience"
+                    >
+                        <div class="link-icon">
+                            <i class="bx bx-briefcase"></i>
+                        </div>
+                        <div class="link-title">Experience</div>
+                        <div class="link-description">My professional journey</div>
+                    </a>
+                    <a 
+                        href="/education" 
+                        class="link-card" 
+                        aria-label="View education"
+                    >
+                        <div class="link-icon">
+                            <i class="bx bx-book"></i>
+                        </div>
+                        <div class="link-title">Education</div>
+                        <div class="link-description">Academic background</div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Theme toggle functionality
+        const toggleTheme = () => {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const themeIcon = document.getElementById('theme-icon');
+            themeIcon.className = `bx ${newTheme === 'dark' ? 'bx-sun' : 'bx-moon'}`;
+        };
+
+        // Create floating particles
+        const createParticles = () => {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+
+            const PARTICLE_COUNT = 50;
+            
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 6}s`;
+                particle.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                particlesContainer.appendChild(particle);
+            }
+        };
+
+        // Search functionality
+        const handleSearch = (event) => {
+            event.preventDefault();
+            const searchInput = document.getElementById('search-input');
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            
+            if (searchTerm) {
+                window.location.href = `/?search=${encodeURIComponent(searchTerm)}`;
+            }
+        };
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (event) => {
+            if (event.key === '/' && !event.target.matches('input, textarea')) {
+                event.preventDefault();
+                document.getElementById('search-input').focus();
+            }
+        });
+
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+    <!-- Footer -->
+    <footer class="bg-background dark:bg-gray-900 py-12 mt-20" role="contentinfo">
+        <div class="container mx-auto px-4">
+            <!-- Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- About Section -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">About Me</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        I'm a passionate QA Engineer focused on delivering high-quality software solutions through comprehensive testing and automation.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/projects" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">Projects</a></li>
+                        <li><a href="/skills" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">Skills</a></li>
+                        <li><a href="/experience" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">Experience</a></li>
+                        <li><a href="/contact" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Connect Section -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/yourusername" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">
+                            <i class="fab fa-github text-2xl"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="https://twitter.com/yourusername" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-600 dark:text-gray-400">
+                    © 2024 Harsh Sharma. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

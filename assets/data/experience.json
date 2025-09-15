@@ -1,0 +1,15 @@
+{
+  "experiences": [
+    {
+      "title": "QA Engineer",
+      "company": "cmsMinds",
+      "period": "2020 - Present",
+      "description": "Lead QA engineer responsible for ensuring software quality",
+      "responsibilities": [
+        "Implemented automated testing frameworks",
+        "Conducted thorough manual testing",
+        "Created detailed test documentation"
+      ]
+    }
+  ]
+}
