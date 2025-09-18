@@ -561,6 +561,18 @@
         ::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
         }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
 
         @media (max-width: 768px) {
             .controls {
@@ -734,12 +746,14 @@ gtag('config', 'G-X592NLTB8H');
 </style>
  
     <div class="controls" id="main-content">
+        <label for="urlInput" class="sr-only">Website URL</label>
         <input 
             type="url" 
             class="url-input" 
             id="urlInput" 
             placeholder="Enter website URL (e.g., https://example.com)"
             value="https://example.com"
+            aria-label="Enter website URL to test responsiveness"
         />
         <button class="btn btn-primary" onclick="loadDevices()">
             <i class="fas fa-rocket"></i> Load
@@ -807,9 +821,12 @@ gtag('config', 'G-X592NLTB8H');
         <div class="custom-device-form" id="customDeviceForm">
             <h4><i class="fas fa-mobile-alt"></i> Add Custom Device</h4>
             <div class="form-row">
-                <input type="text" id="customDeviceName" placeholder="Device Name (e.g., My Custom Phone)">
-                <input type="number" id="customDeviceWidth" placeholder="Width (px)" min="200" max="3000">
-                <input type="number" id="customDeviceHeight" placeholder="Height (px)" min="300" max="2000">
+                <label for="customDeviceName" class="sr-only">Device Name</label>
+                <input type="text" id="customDeviceName" placeholder="Device Name (e.g., My Custom Phone)" aria-label="Device name">
+                <label for="customDeviceWidth" class="sr-only">Device Width</label>
+                <input type="number" id="customDeviceWidth" placeholder="Width (px)" min="200" max="3000" aria-label="Device width in pixels">
+                <label for="customDeviceHeight" class="sr-only">Device Height</label>
+                <input type="number" id="customDeviceHeight" placeholder="Height (px)" min="300" max="2000" aria-label="Device height in pixels">
                 <button class="btn btn-primary" onclick="addCustomDevice()">
                     <i class="fas fa-check"></i> Add Device
                 </button>

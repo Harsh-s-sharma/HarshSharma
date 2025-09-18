@@ -15,6 +15,9 @@ export async function loadAdminPanel() {
         initializeAdminForms();
         loadExistingContent();
         setupEventListeners();
+        
+        // SEO Optimization: Add breadcrumbs
+        updateBreadcrumbs();
     } catch (error) {
         console.error('Error loading admin panel:', error);
         alert('Failed to load admin panel. Please try again.');
@@ -88,6 +91,7 @@ function populateContentForm(data) {
 function populateSettingsForm(data) {
     document.querySelector('[name="siteTitle"]').value = data.siteTitle || '';
     document.querySelector('[name="metaDescription"]').value = data.metaDescription || '';
+    document.querySelector('[name="metaKeywords"]').value = data.metaKeywords || '';
     document.querySelector('[name="linkedinUrl"]').value = data.socialLinks?.linkedin || '';
     document.querySelector('[name="githubUrl"]').value = data.socialLinks?.github || '';
     document.querySelector('[name="twitterUrl"]').value = data.socialLinks?.twitter || '';
@@ -117,6 +121,9 @@ async function handleContentFormSubmit(e) {
         // Update the page content
         updatePageContent(data);
         
+        // SEO Optimization: Update meta tags
+        updateMetaTags(data);
+        
         alert('Content updated successfully!');
     } catch (error) {
         console.error('Error updating content:', error);
@@ -137,6 +144,7 @@ async function handleSettingsFormSubmit(e) {
         const data = {
             siteTitle: formData.get('siteTitle'),
             metaDescription: formData.get('metaDescription'),
+            metaKeywords: formData.get('metaKeywords'),
             socialLinks: {
                 linkedin: formData.get('linkedinUrl'),
                 github: formData.get('githubUrl'),
@@ -150,6 +158,9 @@ async function handleSettingsFormSubmit(e) {
         
         // Update the page settings
         updatePageSettings(data);
+        
+        // SEO Optimization: Update meta tags
+        updateMetaTags(data);
         
         alert('Settings updated successfully!');
     } catch (error) {
@@ -291,6 +302,75 @@ function renderBlogList(posts) {
     `).join('') || '<p class="text-muted">No blog posts yet.</p>';
 }
 
+// SEO Optimization: Update meta tags
+function updateMetaTags(data) {
+    // Update title if provided
+    if (data.siteTitle) {
+        document.title = data.siteTitle;
+    }
+    
+    // Update meta description if provided
+    if (data.metaDescription) {
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+            metaDesc.content = data.metaDescription;
+        }
+    }
+    
+    // Update meta keywords if provided
+    if (data.metaKeywords) {
+        const metaKeywords = document.querySelector('meta[name="keywords"]');
+        if (metaKeywords) {
+            metaKeywords.content = data.metaKeywords;
+        }
+    }
+    
+    // Update Open Graph tags
+    if (data.siteTitle) {
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) {
+            ogTitle.content = data.siteTitle;
+        }
+    }
+    
+    if (data.metaDescription) {
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) {
+            ogDesc.content = data.metaDescription;
+        }
+    }
+}
+
+// SEO Optimization: Update breadcrumbs
+function updateBreadcrumbs() {
+    // Check if breadcrumbs script already exists
+    let breadcrumbsScript = document.querySelector('script[type="application/ld+json"][id="breadcrumbs-schema"]');
+    if (!breadcrumbsScript) {
+        breadcrumbsScript = document.createElement('script');
+        breadcrumbsScript.type = 'application/ld+json';
+        breadcrumbsScript.id = 'breadcrumbs-schema';
+        breadcrumbsScript.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.harshsharmaqa.tech/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Admin Panel",
+                    "item": "https://www.harshsharmaqa.tech/admin-panel.html"
+                }
+            ]
+        });
+        document.head.appendChild(breadcrumbsScript);
+    }
+}
+
 // Event listeners
 function setupEventListeners() {
     // Add any additional event listeners here
@@ -298,4 +378,14 @@ function setupEventListeners() {
     window.removeExperience = removeExperience;
     window.addSkill = addSkill;
     window.removeSkill = removeSkill;
-} 
+    
+    // SEO Optimization: Add performance monitoring
+    if ('performance' in window) {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const perfData = performance.getEntriesByType('navigation')[0];
+                console.log('Admin Panel Load Time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+            }, 0);
+        });
+    }
+}

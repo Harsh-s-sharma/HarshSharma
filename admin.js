@@ -155,6 +155,25 @@ function updateUIContent(data) {
             `).join('');
         }
     }
+    
+    // Update SEO meta tags if provided
+    if (data.metaTitle) {
+        document.title = data.metaTitle;
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.content = data.metaTitle;
+    }
+    
+    if (data.metaDescription) {
+        const metaDescription = document.querySelector('meta[name="description"]');
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        if (metaDescription) metaDescription.content = data.metaDescription;
+        if (ogDescription) ogDescription.content = data.metaDescription;
+    }
+    
+    if (data.metaKeywords) {
+        const metaKeywords = document.querySelector('meta[name="keywords"]');
+        if (metaKeywords) metaKeywords.content = data.metaKeywords;
+    }
 }
 
 // Initialize admin features
@@ -188,4 +207,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             adminLogout();
         });
     }
-}); 
+    
+    // SEO Optimization: Add performance monitoring
+    if ('performance' in window) {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const perfData = performance.getEntriesByType('navigation')[0];
+                console.log('Page Load Time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+            }, 0);
+        });
+    }
+});                const modal = bootstrap.Modal.getInstance(document.getElementById('adminLoginModal'));
+                if (modal) {
+                    modal.hide();
+                }
+            } else {
+                alert('Invalid admin credentials');
+            }
+        });
+    }
+    
+    // Setup admin logout
+    const logoutBtn = document.getElementById('adminLogout');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            adminLogout();
+        });
+    }
+    
+    // SEO Optimization: Add performance monitoring
+    if ('performance' in window) {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const perfData = performance.getEntriesByType('navigation')[0];
+                console.log('Page Load Time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+            }, 0);
+        });
+    }
+});

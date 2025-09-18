@@ -41,6 +41,14 @@
 
     <!-- Canonical URL -->
     <link id="canonicalLink" rel="canonical" href="">
+    <!-- Hreflang tags for international SEO -->
+    <link rel="alternate" hreflang="en" href="" id="hreflangEn" />
+    <link rel="alternate" hreflang="x-default" href="" id="hreflangDefault" />
+    <link rel="alternate" hreflang="en-US" href="" id="hreflangEnUs" />
+    <link rel="alternate" hreflang="en-GB" href="" id="hreflangEnGb" />
+    <link rel="alternate" hreflang="en-IN" href="" id="hreflangEnIn" />
+    <link rel="alternate" hreflang="en-CA" href="" id="hreflangEnCa" />
+    <link rel="alternate" hreflang="en-AU" href="" id="hreflangEnAu" />
 
     <!-- Performance Optimizations -->
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -54,6 +62,8 @@
     <link rel="preload" as="image" href="/assets/img/placeholder.jpg">
     <link rel="preload" as="image" href="/assets/img/og-image.jpg">
     <link rel="preload" as="image" href="/assets/img/twitter-image.jpg">
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js">
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js">
 
     <script>
         // Enhanced SEO meta tags update function
@@ -64,36 +74,102 @@
             // Basic meta tags
             const title = `${blogData.title || 'Blog Post'} | Harsh Sharma`;
             document.getElementById('pageTitle').textContent = title;
-            document.getElementById('metaDescription').content = blogData.description || '';
-            document.getElementById('metaKeywords').content = `${blogData.keywords || ''}, ${blogData.category || ''}, Harsh Sharma blog`;
+            
+            // Enhanced meta description (150-160 characters)
+            const cleanDescription = blogData.description ? blogData.description.replace(/<[^>]*>/g, '').substring(0, 160) : '';
+            document.getElementById('metaDescription').content = cleanDescription;
+            document.getElementById('metaKeywords').content = `${blogData.keywords || ''}, ${blogData.category || ''}, Harsh Sharma blog, QA, testing, automation`;
 
-            // Open Graph tags
+            // Enhanced Open Graph tags
             document.getElementById('ogTitle').content = title;
-            document.getElementById('ogDescription').content = blogData.description || '';
-            document.getElementById('ogImage').content = blogData.imageUrl || '';
+            document.getElementById('ogDescription').content = cleanDescription;
+            document.getElementById('ogImage').content = blogData.imageUrl || 'https://harshsharmaqa.tech/assets/img/default-og.jpg';
             document.getElementById('ogUrl').content = currentUrl;
             document.getElementById('articlePublishedTime').content = blogData.publishedDate || currentDate;
             document.getElementById('articleModifiedTime').content = blogData.modifiedDate || currentDate;
-            document.getElementById('articleSection').content = blogData.category || '';
-            document.getElementById('articleTags').content = blogData.tags?.join(', ') || '';
+            document.getElementById('articleSection').content = blogData.category || 'Technology';
+            document.getElementById('articleTags').content = blogData.tags ? blogData.tags.join(', ') : (blogData.category || '');
 
-            // Twitter Card tags
+            // Enhanced Twitter Card tags
             document.getElementById('twitterTitle').content = title;
-            document.getElementById('twitterDescription').content = blogData.description || '';
-            document.getElementById('twitterImage').content = blogData.imageUrl || '';
+            document.getElementById('twitterDescription').content = cleanDescription;
+            document.getElementById('twitterImage').content = blogData.imageUrl || 'https://harshsharmaqa.tech/assets/img/default-twitter.jpg';
 
             // Mobile & PWA tags
             document.getElementById('appleTitle').content = title;
 
             // Canonical URL
             document.getElementById('canonicalLink').href = currentUrl;
+            
+            // Update hreflang tags
+            document.getElementById('hreflangEn').href = currentUrl;
+            document.getElementById('hreflangDefault').href = currentUrl;
+            document.getElementById('hreflangEnUs').href = currentUrl;
+            document.getElementById('hreflangEnGb').href = currentUrl;
+            document.getElementById('hreflangEnIn').href = currentUrl;
+            document.getElementById('hreflangEnCa').href = currentUrl;
+            document.getElementById('hreflangEnAu').href = currentUrl;
 
             // Update Schema.org JSON-LD
             updateStructuredData(blogData);
+            
+            // Add article-specific meta tags
+            addArticleMetaTags(blogData);
+        }
+        
+        // Add article-specific meta tags
+        function addArticleMetaTags(blogData) {
+            // Add article tag if not already present
+            if (!document.querySelector('meta[property="article:published_time"]')) {
+                const articlePublished = document.createElement('meta');
+                articlePublished.setAttribute('property', 'article:published_time');
+                articlePublished.content = blogData.publishedDate || new Date().toISOString();
+                document.head.appendChild(articlePublished);
+            }
+            
+            // Add article modified time if not already present
+            if (!document.querySelector('meta[property="article:modified_time"]')) {
+                const articleModified = document.createElement('meta');
+                articleModified.setAttribute('property', 'article:modified_time');
+                articleModified.content = blogData.modifiedDate || new Date().toISOString();
+                document.head.appendChild(articleModified);
+            }
+            
+            // Add article author if not already present
+            if (!document.querySelector('meta[property="article:author"]')) {
+                const articleAuthor = document.createElement('meta');
+                articleAuthor.setAttribute('property', 'article:author');
+                articleAuthor.content = 'Harsh Sharma';
+                document.head.appendChild(articleAuthor);
+            }
+            
+            // Add article section if not already present
+            if (!document.querySelector('meta[property="article:section"]')) {
+                const articleSection = document.createElement('meta');
+                articleSection.setAttribute('property', 'article:section');
+                articleSection.content = blogData.category || 'Technology';
+                document.head.appendChild(articleSection);
+            }
+            
+            // Add article tags if not already present
+            if (blogData.tags) {
+                blogData.tags.forEach(tag => {
+                    if (!document.querySelector(`meta[property="article:tag"][content="${tag}"]`)) {
+                        const articleTag = document.createElement('meta');
+                        articleTag.setAttribute('property', 'article:tag');
+                        articleTag.content = tag;
+                        document.head.appendChild(articleTag);
+                    }
+                });
+            }
         }
 
         // Update structured data
         function updateStructuredData(blogData) {
+            // Calculate word count and reading time
+            const wordCount = blogData.description ? blogData.description.split(' ').length : 0;
+            const readingTime = Math.ceil(wordCount / 200); // Average reading speed
+            
             const structuredData = {
                 "@context": "https://schema.org",
                 "@type": "BlogPosting",
@@ -102,42 +178,99 @@
                     "@id": window.location.href
                 },
                 "headline": blogData.title || "Blog Post",
-                "description": blogData.description || "",
-                "image": blogData.imageUrl || "",
+                "description": blogData.description ? blogData.description.replace(/<[^>]*>/g, '').substring(0, 160) : "",
+                "image": blogData.imageUrl || "https://harshsharmaqa.tech/assets/img/default-blog-image.jpg",
                 "datePublished": blogData.publishedDate || new Date().toISOString(),
                 "dateModified": blogData.modifiedDate || new Date().toISOString(),
                 "author": {
                     "@type": "Person",
                     "name": "Harsh Sharma",
-                    "url": "https://harshsharmaqa.tech"
+                    "url": "https://harshsharmaqa.tech",
+                    "sameAs": [
+                        "https://www.linkedin.com/in/harshsharmaqa",
+                        "https://github.com/harshsharmaqa",
+                        "https://twitter.com/harshsharmaqa"
+                    ],
+                    "jobTitle": "QA Engineer & Software Tester",
+                    "image": "https://harshsharmaqa.tech/assets/img/profile.webp",
+                    "description": "Harsh Sharma is a QA Engineer and Software Tester with expertise in manual and automated testing, specializing in web application testing, API testing, and mobile testing.",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Nadiad",
+                        "addressRegion": "Gujarat",
+                        "addressCountry": "India"
+                    }
                 },
                 "publisher": {
                     "@type": "Organization",
                     "name": "Harsh Sharma Blog",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://harshsharmaqa.tech/assets/img/logo.png"
+                        "url": "https://harshsharmaqa.tech/assets/img/logo.png",
+                        "width": 600,
+                        "height": 60
                     }
-                }
+                },
+                "articleBody": blogData.description ? blogData.description.replace(/<[^>]*>/g, '') : "",
+                "keywords": blogData.tags ? blogData.tags.join(', ') : (blogData.category || ""),
+                "wordCount": wordCount,
+                "timeRequired": `PT${readingTime}M`,
+                "articleSection": blogData.category || "Technology",
+                "inLanguage": "en-US",
+                "commentCount": 0,
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": [".blog-content"]
+                },
+                "hasPart": blogData.tags ? blogData.tags.map(tag => ({
+                    "@type": "CreativeWork",
+                    "name": tag
+                })) : []
             };
 
-            const scriptTag = document.querySelector('script[type="application/ld+json"]');
-            scriptTag.textContent = JSON.stringify(structuredData);
+            const scriptTag = document.getElementById('structuredData');
+            if (scriptTag) {
+                scriptTag.textContent = JSON.stringify(structuredData, null, 2);
+            }
         }
 
         // Initialize meta tags when blog data is loaded
         document.addEventListener('DOMContentLoaded', async function() {
             try {
+                // Check if we have a slug in the URL path (SEO-friendly)
+                const pathParts = window.location.pathname.split('/');
+                const slug = pathParts[pathParts.length - 1].replace('.html', '');
+                
+                // If no slug in path, check query parameter (backward compatibility)
                 const urlParams = new URLSearchParams(window.location.search);
-                const blogId = urlParams.get('id');
+                const blogId = urlParams.get('id') || slug;
                 
                 // Fetch blog data from your database/API
                 const blogData = await fetchBlogData(blogId);
                 updateMetaTags(blogData);
+                
+                // Update breadcrumb with actual blog title
+                updateBreadcrumb(blogData.title);
             } catch (error) {
                 console.error('Error loading blog data:', error);
             }
         });
+        
+        // Update breadcrumb with blog title
+        function updateBreadcrumb(blogTitle) {
+            const breadcrumbScript = document.querySelector('script[type="application/ld+json"]');
+            if (breadcrumbScript) {
+                const breadcrumbData = JSON.parse(breadcrumbScript.textContent);
+                if (breadcrumbData['@type'] === 'BreadcrumbList') {
+                    // Update the last item with the actual blog title
+                    const lastItem = breadcrumbData.itemListElement[breadcrumbData.itemListElement.length - 1];
+                    lastItem.name = blogTitle || 'Blog Post';
+                    lastItem.item = window.location.href;
+                    
+                    breadcrumbScript.textContent = JSON.stringify(breadcrumbData, null, 2);
+                }
+            }
+        }
     </script>
 
     <!-- Critical CSS -->
@@ -293,7 +426,7 @@
     <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#2563eb">
 
     <!-- Enhanced Structured Data -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="structuredData">
     {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -305,7 +438,12 @@
         "author": {
             "@type": "Person",
             "name": "Harsh Sharma",
-            "url": "https://harshsharmaqa.tech/about"
+            "url": "https://harshsharmaqa.tech/about",
+            "sameAs": [
+                "https://www.linkedin.com/in/harshsharmaqa",
+                "https://github.com/harshsharmaqa",
+                "https://twitter.com/harshsharmaqa"
+            ]
         },
         "publisher": {
             "@type": "Organization",
@@ -325,7 +463,41 @@
             "url": "",
             "height": 800,
             "width": 1200
-        }
+        },
+        "articleBody": "",
+        "keywords": "",
+        "wordCount": 0,
+        "timeRequired": "PT1M",
+        "articleSection": "",
+        "inLanguage": "en-US"
+    }
+    </script>
+    
+    <!-- BreadcrumbList Schema for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://harshsharmaqa.tech/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://harshsharmaqa.tech/blogs"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Blog Post",
+                "item": "https://harshsharmaqa.tech/blog-detail.html"
+            }
+        ]
     }
     </script>
 
@@ -683,7 +855,9 @@ function displayBlog(blog) {
                         <img src="/assets/img/profile.webp"
 
                              alt="Author" 
-                             class="w-10 h-10 rounded-full mr-3">
+                             class="w-10 h-10 rounded-full mr-3"
+                             loading="lazy"
+                             decoding="async">
                         <div>
                             <span class="font-medium">Harsh Sharma</span>
                             <time datetime="${blog.uploadedDate}" class="block text-xs">
@@ -762,7 +936,9 @@ function displayBlog(blog) {
             <div class="relative group">
                 <img src="/assets/img/profile.webp" 
                      alt="Harsh Sharma" 
-                     class="w-20 h-20 rounded-full ring-4 ring-blue-400 transform group-hover:scale-105 transition-all duration-300">
+                     class="w-20 h-20 rounded-full ring-4 ring-blue-400 transform group-hover:scale-105 transition-all duration-300"
+                     loading="lazy"
+                     decoding="async">
                 <div class="absolute inset-0 rounded-full bg-blue-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
             </div>
             <div>
